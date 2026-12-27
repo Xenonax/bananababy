@@ -6,14 +6,14 @@
   <title>Banana Baby The Game</title>
   <style>
     :root {
-      --banana: #f5c76b;
-      --banana-dark: #de9a2d;
-      --sky: #fffbe8;
-      --grass: #6bbd63;
-      --text: #3b2a1d;
-      --panel: rgba(255,255,255,0.7);
-      --danger: #d64545;
-      --shadow: rgba(0,0,0,0.14);
+      --banana: #ffd800;
+      --banana-deep: #f5b800;
+      --navy: #071449;
+      --cream: #fff7dc;
+      --ink: #111111;
+      --panel: rgba(255, 255, 255, 0.08);
+      --danger: #ef4a50;
+      --shadow: rgba(0, 7, 44, 0.32);
     }
 
     * { box-sizing: border-box; }
@@ -21,94 +21,118 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--sky);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(39, 57, 145, 0.34), transparent 36rem),
+        var(--navy);
+      color: var(--cream);
+      font-family: Impact, "Arial Black", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     body {
       max-width: 820px;
-      margin: 50px auto 30px;
-      padding: 0 20px 40px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 34px 20px 44px;
       text-align: center;
     }
 
     h1 {
-      font-size: clamp(2.2rem, 4vw, 3rem);
-      color: #e8a33d;
-      margin-bottom: 0.4rem;
-      line-height: 1.1;
+      font-size: clamp(2.7rem, 7vw, 4.8rem);
+      color: var(--banana);
+      margin: 0 0 8px;
+      line-height: 0.86;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+      text-shadow:
+        0 5px 0 #b97b00,
+        0 10px 0 rgba(0, 0, 0, 0.2);
+      -webkit-text-stroke: 2px var(--ink);
+      paint-order: stroke fill;
     }
 
     p {
       font-size: 1.1rem;
       margin: 0.45rem 0;
+      font-family: "Arial Black", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .box {
-      background: white;
-      border-radius: 16px;
-      padding: 20px 18px 18px;
-      margin-top: 12px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      background: rgba(255, 255, 255, 0.06);
+      border: 3px solid rgba(255, 216, 0, 0.72);
+      border-radius: 14px;
+      padding: 12px 18px 14px;
+      margin-top: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
     }
 
     #message {
       min-height: 28px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--cream);
     }
 
     .subtitle {
       min-height: 24px;
       font-weight: 700;
-      color: #7a4b18;
+      color: var(--banana);
       font-size: 0.96rem;
       letter-spacing: 0.02em;
       opacity: 0.95;
-      text-shadow: 0 1px 0 rgba(255,255,255,0.8);
     }
 
     button {
-      font-size: 1rem;
-      padding: 12px 22px;
-      border: none;
-      border-radius: 10px;
-      background: var(--banana-dark);
-      color: white;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: 1.15rem;
+      padding: 13px 28px;
+      border: 3px solid var(--ink);
+      border-radius: 7px;
+      background: var(--banana);
+      color: var(--ink);
       cursor: pointer;
       margin-top: 8px;
-      transition: transform 0.15s ease, background 0.15s ease;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      letter-spacing: 0.055em;
+      box-shadow: 0 6px 0 #b97b00, 0 10px 18px rgba(0, 0, 0, 0.22);
     }
 
     button:hover {
-      background: #c77f1a;
-      transform: translateY(-1px);
+      background: #ffe83b;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #b97b00, 0 12px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    button:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #b97b00;
     }
 
     #hud {
       display: flex;
       justify-content: space-between;
       max-width: 720px;
-      margin: 14px auto 0;
+      margin: 18px auto 0;
       background: var(--panel);
-      border-radius: 10px;
-      padding: 10px 14px;
+      border: 2px solid rgba(255, 216, 0, 0.38);
+      border-radius: 8px;
+      padding: 9px 14px;
       font-weight: 800;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      letter-spacing: 0.04em;
+      color: var(--banana);
+      text-shadow: 1px 2px 0 #111;
     }
 
     canvas {
       display: block;
       width: 100%;
       max-width: 720px;
+      aspect-ratio: 720 / 420;
       margin: 18px auto 0;
-      background: linear-gradient(#bfe3ff, #dff9c5 62%, #9ad96a 62%, #5ab153 100%);
-      border: 6px solid #e9c56f;
-      border-radius: 18px;
-      box-shadow: 0 8px 20px rgba(89, 56, 16, 0.15);
+      background: #071449;
+      border: 5px solid var(--banana);
+      border-radius: 12px;
+      box-shadow:
+        0 0 0 3px #111,
+        0 16px 36px rgba(0, 0, 0, 0.34);
       cursor: crosshair;
     }
   </style>
@@ -138,13 +162,15 @@
     const startButton = document.getElementById('startButton');
     const scoreText = document.getElementById('scoreText');
     const livesText = document.getElementById('livesText');
+    const playerImage = new Image();
+    playerImage.src = 'banana_baby.png';
 
     const state = {
       started: false,
       gameOver: false,
       score: 0,
       lives: 5,
-      player: { x: canvas.width / 2, y: canvas.height - 48, radius: 22, targetX: canvas.width / 2, targetY: canvas.height - 48 },
+      player: { x: canvas.width / 2, y: canvas.height - 88, radius: 42, targetX: canvas.width / 2, targetY: canvas.height - 88 },
       bullets: [],
       enemies: [],
       bosses: [],
@@ -196,7 +222,7 @@
       state.bossTimer = 0;
       state.bossWarning = 0;
       state.player.x = canvas.width / 2;
-      state.player.y = canvas.height - 48;
+      state.player.y = canvas.height - 88;
       state.player.targetX = state.player.x;
       state.player.targetY = state.player.y;
 
@@ -276,7 +302,7 @@
       }
 
       state.player.x = clamp(state.player.x, 30, canvas.width - 30);
-      state.player.y = clamp(state.player.y, 36, canvas.height - 26);
+      state.player.y = clamp(state.player.y, 88, canvas.height - 88);
     }
 
     function updateBullets() {
@@ -464,70 +490,45 @@
     function drawBackground() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      sky.addColorStop(0, '#bfe9ff');
-      sky.addColorStop(0.65, '#dff9c5');
-      sky.addColorStop(0.66, '#9ad96a');
-      sky.addColorStop(1, '#5ab153');
-      ctx.fillStyle = sky;
+      const navy = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      navy.addColorStop(0, '#071449');
+      navy.addColorStop(1, '#0a1b5d');
+      ctx.fillStyle = navy;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      for (const cloud of state.clouds) {
-        ctx.fillStyle = `rgba(255,255,255,${cloud.alpha})`;
+      ctx.fillStyle = 'rgba(255, 216, 0, 0.08)';
+      for (let i = 0; i < 24; i++) {
+        const x = (i * 83 + 31) % canvas.width;
+        const y = (i * 47 + 19) % canvas.height;
         ctx.beginPath();
-        ctx.arc(cloud.x, cloud.y, cloud.r, 0, Math.PI * 2);
-        ctx.arc(cloud.x + cloud.r * 0.8, cloud.y + 8, cloud.r * 0.8, 0, Math.PI * 2);
-        ctx.arc(cloud.x - cloud.r * 0.7, cloud.y + 5, cloud.r * 0.75, 0, Math.PI * 2);
+        ctx.arc(x, y, i % 3 === 0 ? 2 : 1, 0, Math.PI * 2);
         ctx.fill();
-        cloud.x += cloud.speed;
-        if (cloud.x > canvas.width + cloud.r) cloud.x = -cloud.r;
       }
 
-      ctx.fillStyle = '#7ecf72';
-      ctx.fillRect(0, canvas.height * 0.72, canvas.width, canvas.height * 0.28);
-      for (let i = 0; i < 18; i++) {
-        const x = (i * 46) % canvas.width;
-        const y = canvas.height * 0.76 + (i % 3) * 12;
-        ctx.fillStyle = '#6bbf59';
-        ctx.fillRect(x, y, 26, 30);
-      }
+      ctx.fillStyle = 'rgba(255, 216, 0, 0.16)';
+      ctx.fillRect(0, canvas.height - 18, canvas.width, 18);
     }
 
     function drawPlayer() {
       const x = state.player.x;
       const y = state.player.y;
-      const r = state.player.radius;
 
-      ctx.fillStyle = 'rgba(0,0,0,0.14)';
-      ctx.beginPath();
-      ctx.ellipse(x, y + 26, 34, 11, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.32)';
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 8;
 
-      ctx.fillStyle = '#f6cf5d';
-      ctx.beginPath();
-      ctx.ellipse(x, y, r * 0.9, r * 1.1, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#d4a126';
-      ctx.beginPath();
-      ctx.moveTo(x - 12, y - 10);
-      ctx.lineTo(x + 12, y - 18);
-      ctx.lineTo(x + 10, y - 2);
-      ctx.lineTo(x - 10, y - 2);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = '#222';
-      ctx.beginPath();
-      ctx.arc(x - 7, y - 4, 2.2, 0, Math.PI * 2);
-      ctx.arc(x + 7, y - 4, 2.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = '#222';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(x, y + 6, 6, 0.2, Math.PI - 0.2);
-      ctx.stroke();
+      if (playerImage.complete) {
+        const width = 88;
+        const height = 170;
+        ctx.drawImage(playerImage, x - width / 2, y - height / 2, width, height);
+      } else {
+        ctx.fillStyle = '#ffd800';
+        ctx.beginPath();
+        ctx.ellipse(x, y, 42, 70, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
     }
 
     function drawEnemies() {
